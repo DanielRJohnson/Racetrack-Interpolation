@@ -23,8 +23,8 @@ t_e_newton = arrayfun(F_e_newton, e_t);
 F_e_natural = natural(e_x, e_y);
 t_e_natural = arrayfun(F_e_natural, e_t);
 
-F_e_complete = complete(e_x, e_y);
-t_e_complete = arrayfun(F_e_complete, e_t);
+F_e_not_a_knot = not_a_knot(e_x, e_y);
+t_e_not_a_knot = arrayfun(F_e_not_a_knot, e_t);
 
 % Interpolate 1 / (12 + x^2) with each of the 4 methods
 
@@ -37,8 +37,8 @@ t_one_newton = arrayfun(F_one_newton, one_t);
 F_one_natural = natural(one_x, one_y);
 t_one_natural = arrayfun(F_one_natural, one_t);
 
-F_one_complete = complete(one_x, one_y);
-t_one_complete = arrayfun(F_one_complete, one_t);
+F_one_not_a_knot = not_a_knot(one_x, one_y);
+t_one_not_a_knot = arrayfun(F_one_not_a_knot, one_t);
 
 % Interpolate the raw yearly data with each of the 4 methods
 
@@ -51,8 +51,8 @@ t_raw_newton = arrayfun(F_raw_newton, raw_data_t);
 F_raw_natural = natural(raw_data_x, raw_data_y);
 t_raw_natural = arrayfun(F_raw_natural, raw_data_t);
 
-F_raw_complete = complete(raw_data_x, raw_data_y);
-t_raw_complete = arrayfun(F_raw_complete, raw_data_t);
+F_raw_not_a_knot = not_a_knot(raw_data_x, raw_data_y);
+t_raw_not_a_knot = arrayfun(F_raw_not_a_knot, raw_data_t);
 
 % Generate plots with (xi, yi), (ti, p(ti)) to show interpolation
 
@@ -64,7 +64,7 @@ theme('light');
 subplot(2,2,1); % vand
 title("Vandermonde");
 hold on;
-plot(e_x, e_y, 'g.', MarkerSize=10, DisplayName='Data');
+plot(e_x, e_y, 'b.', MarkerSize=20, DisplayName='Data');
 plot(e_t, t_e_vand, 'r--', DisplayName='Interpolant');
 legend();
 hold off;
@@ -72,7 +72,7 @@ hold off;
 subplot(2,2,2); % newton
 title("Newton");
 hold on;
-plot(e_x, e_y, 'g.', MarkerSize=10, DisplayName='Data');
+plot(e_x, e_y, 'b.', MarkerSize=20, DisplayName='Data');
 plot(e_t, t_e_newton, 'r--', DisplayName='Interpolant');
 legend();
 hold off;
@@ -80,16 +80,16 @@ hold off;
 subplot(2,2,3); % natural
 title("Natural Cubic Spline");
 hold on;
-plot(e_x, e_y, 'g.', MarkerSize=10, DisplayName='Data');
+plot(e_x, e_y, 'b.', MarkerSize=20, DisplayName='Data');
 plot(e_t, t_e_natural, 'r--', DisplayName='Interpolant');
 legend();
 hold off;
 
-subplot(2,2,4); % complete
-title("Complete Cubic Spline");
+subplot(2,2,4); % not_a_knot
+title("Not-A-Knot Cubic Spline");
 hold on;
-plot(e_x, e_y, 'g.', MarkerSize=10, DisplayName='Data');
-plot(e_t, t_e_complete, 'r--', DisplayName='Interpolant');
+plot(e_x, e_y, 'b.', MarkerSize=20, DisplayName='Data');
+plot(e_t, t_e_not_a_knot, 'r--', DisplayName='Interpolant');
 legend();
 hold off;
 
@@ -103,7 +103,7 @@ theme('light');
 subplot(2,2,1); % vand
 title("Vandermonde");
 hold on;
-plot(one_x, one_y, 'g.', MarkerSize=10, DisplayName='Data');
+plot(one_x, one_y, 'b.', MarkerSize=20, DisplayName='Data');
 plot(one_t, t_one_vand, 'r--', DisplayName='Interpolant');
 legend();
 hold off;
@@ -111,7 +111,7 @@ hold off;
 subplot(2,2,2); % newton
 title("Newton");
 hold on;
-plot(one_x, one_y, 'g.', MarkerSize=10, DisplayName='Data');
+plot(one_x, one_y, 'b.', MarkerSize=20, DisplayName='Data');
 plot(one_t, t_one_newton, 'r--', DisplayName='Interpolant');
 legend();
 hold off;
@@ -119,16 +119,16 @@ hold off;
 subplot(2,2,3); % natural
 title("Natural Cubic Spline");
 hold on;
-plot(one_x, one_y, 'g.', MarkerSize=10, DisplayName='Data');
+plot(one_x, one_y, 'b.', MarkerSize=20, DisplayName='Data');
 plot(one_t, t_one_natural, 'r--', DisplayName='Interpolant');
 legend();
 hold off;
 
-subplot(2,2,4); % complete
-title("Complete Cubic Spline");
+subplot(2,2,4); % not_a_knot
+title("Not-A-Knot Cubic Spline");
 hold on;
-plot(one_x, one_y, 'g.', MarkerSize=10, DisplayName='Data');
-plot(one_t, t_one_complete, 'r--', DisplayName='Interpolant');
+plot(one_x, one_y, 'b.', MarkerSize=20, DisplayName='Data');
+plot(one_t, t_one_not_a_knot, 'r--', DisplayName='Interpolant');
 legend();
 hold off;
 
@@ -142,7 +142,7 @@ theme('light');
 subplot(2,2,1); % vand
 title("Vandermonde");
 hold on;
-plot(raw_data_x, raw_data_y, 'g.', MarkerSize=10, DisplayName='Data');
+plot(raw_data_x, raw_data_y, 'b.', MarkerSize=20, DisplayName='Data');
 plot(raw_data_t, t_raw_vand, 'r--', DisplayName='Interpolant');
 legend();
 hold off;
@@ -150,7 +150,7 @@ hold off;
 subplot(2,2,2); % newton
 title("Newton");
 hold on;
-plot(raw_data_x, raw_data_y, 'g.', MarkerSize=10, DisplayName='Data');
+plot(raw_data_x, raw_data_y, 'b.', MarkerSize=20, DisplayName='Data');
 plot(raw_data_t, t_raw_newton, 'r--', DisplayName='Interpolant');
 legend();
 hold off;
@@ -158,16 +158,16 @@ hold off;
 subplot(2,2,3); % natural
 title("Natural Cubic Spline");
 hold on;
-plot(raw_data_x, raw_data_y, 'g.', MarkerSize=10, DisplayName='Data');
+plot(raw_data_x, raw_data_y, 'b.', MarkerSize=20, DisplayName='Data');
 plot(raw_data_t, t_raw_natural, 'r--', DisplayName='Interpolant');
 legend();
 hold off;
 
-subplot(2,2,4); % complete
-title("Complete Cubic Spline");
+subplot(2,2,4); % not_a_knot
+title("Not-A-Knot Cubic Spline");
 hold on;
-plot(raw_data_x, raw_data_y, 'g.', MarkerSize=10, DisplayName='Data');
-plot(raw_data_t, t_raw_complete, 'r--', DisplayName='Interpolant');
+plot(raw_data_x, raw_data_y, 'b.', MarkerSize=20, DisplayName='Data');
+plot(raw_data_t, t_raw_not_a_knot, 'r--', DisplayName='Interpolant');
 legend();
 hold off;
 
