@@ -1,12 +1,12 @@
 e_to_the_x_squared = @(x) exp(x^2);
 e_x = linspace(0.6, 1, 5);
-e_y = arrayfun(e_to_the_x_squared, e_x);
-e_t = linspace(0.6, 1, 1000); % more fine data for plotting
+e_y = arrayfun(e_to_the_x_squared, e_x)';
+e_t = linspace(0.6, 1, 1000)'; % more fine data for plotting
 
 one_over_polynomial = @(x) 1 / (1 + 12 * x ^ 2);
 one_x = linspace(-1, 1, 15);
-one_y = arrayfun(one_over_polynomial, one_x);
-one_t = linspace(-1, 1, 1000); % more fine data for plotting
+one_y = arrayfun(one_over_polynomial, one_x)';
+one_t = linspace(-1, 1, 1000)'; % more fine data for plotting
 
 raw_data_x = [1994 1995 1996 1997 1998 1999 2000 2001 2002 2003]';
 raw_data_y = [67.052 68.008 69.803 72.024 73.400 72.063 74.669 74.487 74.065 76.777]';
@@ -67,6 +67,8 @@ hold on;
 plot(e_x, e_y, 'b.', MarkerSize=20, DisplayName='Data');
 plot(e_t, t_e_vand, 'r--', DisplayName='Interpolant');
 legend();
+xlim([min(e_x), max(e_x)]);
+ylim([min(e_y), max(e_y)]);
 hold off;
 
 subplot(2,2,2); % newton
@@ -75,6 +77,8 @@ hold on;
 plot(e_x, e_y, 'b.', MarkerSize=20, DisplayName='Data');
 plot(e_t, t_e_newton, 'r--', DisplayName='Interpolant');
 legend();
+xlim([min(e_x), max(e_x)]);
+ylim([min(e_y), max(e_y)]);
 hold off;
 
 subplot(2,2,3); % natural
@@ -83,6 +87,8 @@ hold on;
 plot(e_x, e_y, 'b.', MarkerSize=20, DisplayName='Data');
 plot(e_t, t_e_natural, 'r--', DisplayName='Interpolant');
 legend();
+xlim([min(e_x), max(e_x)]);
+ylim([min(e_y), max(e_y)]);
 hold off;
 
 subplot(2,2,4); % not_a_knot
@@ -91,6 +97,8 @@ hold on;
 plot(e_x, e_y, 'b.', MarkerSize=20, DisplayName='Data');
 plot(e_t, t_e_not_a_knot, 'r--', DisplayName='Interpolant');
 legend();
+xlim([min(e_x), max(e_x)]);
+ylim([min(e_y), max(e_y)]);
 hold off;
 
 sgtitle("e^{x^2} over [0.6, 1]");
@@ -106,6 +114,8 @@ hold on;
 plot(one_x, one_y, 'b.', MarkerSize=20, DisplayName='Data');
 plot(one_t, t_one_vand, 'r--', DisplayName='Interpolant');
 legend();
+xlim([min(one_x), max(one_x)]);
+ylim([min(one_y), max(one_y)]);
 hold off;
 
 subplot(2,2,2); % newton
@@ -114,6 +124,8 @@ hold on;
 plot(one_x, one_y, 'b.', MarkerSize=20, DisplayName='Data');
 plot(one_t, t_one_newton, 'r--', DisplayName='Interpolant');
 legend();
+xlim([min(one_x), max(one_x)]);
+ylim([min(one_y), max(one_y)]);
 hold off;
 
 subplot(2,2,3); % natural
@@ -122,6 +134,8 @@ hold on;
 plot(one_x, one_y, 'b.', MarkerSize=20, DisplayName='Data');
 plot(one_t, t_one_natural, 'r--', DisplayName='Interpolant');
 legend();
+xlim([min(one_x), max(one_x)]);
+ylim([min(one_y), max(one_y)]);
 hold off;
 
 subplot(2,2,4); % not_a_knot
@@ -130,6 +144,8 @@ hold on;
 plot(one_x, one_y, 'b.', MarkerSize=20, DisplayName='Data');
 plot(one_t, t_one_not_a_knot, 'r--', DisplayName='Interpolant');
 legend();
+xlim([min(one_x), max(one_x)]);
+ylim([min(one_y), max(one_y)]);
 hold off;
 
 sgtitle("1 / (1 + 12x^2) over [-1, 1]");
@@ -145,6 +161,8 @@ hold on;
 plot(raw_data_x, raw_data_y, 'b.', MarkerSize=20, DisplayName='Data');
 plot(raw_data_t, t_raw_vand, 'r--', DisplayName='Interpolant');
 legend();
+xlim([min(raw_data_x), max(raw_data_x)]);
+ylim([min(raw_data_y), max(raw_data_y)]);
 hold off;
 
 subplot(2,2,2); % newton
@@ -153,6 +171,8 @@ hold on;
 plot(raw_data_x, raw_data_y, 'b.', MarkerSize=20, DisplayName='Data');
 plot(raw_data_t, t_raw_newton, 'r--', DisplayName='Interpolant');
 legend();
+xlim([min(raw_data_x), max(raw_data_x)]);
+ylim([min(raw_data_y), max(raw_data_y)]);
 hold off;
 
 subplot(2,2,3); % natural
@@ -161,6 +181,8 @@ hold on;
 plot(raw_data_x, raw_data_y, 'b.', MarkerSize=20, DisplayName='Data');
 plot(raw_data_t, t_raw_natural, 'r--', DisplayName='Interpolant');
 legend();
+xlim([min(raw_data_x), max(raw_data_x)]);
+ylim([min(raw_data_y), max(raw_data_y)]);
 hold off;
 
 subplot(2,2,4); % not_a_knot
@@ -169,6 +191,8 @@ hold on;
 plot(raw_data_x, raw_data_y, 'b.', MarkerSize=20, DisplayName='Data');
 plot(raw_data_t, t_raw_not_a_knot, 'r--', DisplayName='Interpolant');
 legend();
+xlim([min(raw_data_x), max(raw_data_x)]);
+ylim([min(raw_data_y), max(raw_data_y)]);
 hold off;
 
 sgtitle("Raw Yearly Data over [1994, 2003]");
