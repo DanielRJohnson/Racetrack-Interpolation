@@ -10,13 +10,13 @@ function [F] = cubic_bezier(x, y, x_r_gp, y_r_gp, x_l_gp, y_l_gp)
     for i = 1 : n-1 % eqns from text
         A(i, 1) = x(i);
         A(i, 2) = 3 * (x_r_gp(i) - x(i));
-        A(i, 3) = 3 * (x(i) + x_l_gp(i+1) - 2 * x_r_gp(i));
-        A(i, 4) = x(i+1) - x(i) + 3 * x_r_gp(i) - 3 * x_l_gp(i+1);
+        A(i, 3) = 3 * (x(i) + x_l_gp(i) - 2 * x_r_gp(i));
+        A(i, 4) = x(i+1) - x(i) + 3 * x_r_gp(i) - 3 * x_l_gp(i);
 
         B(i, 1) = y(i);
         B(i, 2) = 3 * (y_r_gp(i) - y(i));
-        B(i, 3) = 3 * (y(i) + y_l_gp(i+1) - 2 * y_r_gp(i));
-        B(i, 4) = y(i+1) - y(i) + 3 * y_r_gp(i) - 3 * y_l_gp(i+1);
+        B(i, 3) = 3 * (y(i) + y_l_gp(i) - 2 * y_r_gp(i));
+        B(i, 4) = y(i+1) - y(i) + 3 * y_r_gp(i) - 3 * y_l_gp(i);
     end
 
     function [out] = eval_bezier(t)
