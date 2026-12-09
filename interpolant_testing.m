@@ -16,43 +16,55 @@ raw_data_t = linspace(1994, 2004, 1000);
 
 F_e_vand = vandermonde(e_x, e_y);
 t_e_vand = arrayfun(F_e_vand, e_t);
+y_e_vand = arrayfun(F_e_vand, e_x);
 
 F_e_newton = newton(e_x, e_y);
 t_e_newton = arrayfun(F_e_newton, e_t);
+y_e_newton = arrayfun(F_e_newton, e_x);
 
 F_e_natural = natural(e_x, e_y);
 t_e_natural = arrayfun(F_e_natural, e_t);
+y_e_natural = arrayfun(F_e_natural, e_x);
 
 F_e_not_a_knot = not_a_knot(e_x, e_y);
 t_e_not_a_knot = arrayfun(F_e_not_a_knot, e_t);
+y_e_not_a_knot = arrayfun(F_e_not_a_knot, e_x);
 
 % Interpolate 1 / (12 + x^2) with each of the 4 methods
 
 F_one_vand = vandermonde(one_x, one_y);
 t_one_vand = arrayfun(F_one_vand, one_t);
+y_one_vand = arrayfun(F_one_vand, one_x);
 
 F_one_newton = newton(one_x, one_y);
 t_one_newton = arrayfun(F_one_newton, one_t);
+y_one_newton = arrayfun(F_one_newton, one_x);
 
 F_one_natural = natural(one_x, one_y);
 t_one_natural = arrayfun(F_one_natural, one_t);
+y_one_natural = arrayfun(F_one_natural, one_x);
 
 F_one_not_a_knot = not_a_knot(one_x, one_y);
 t_one_not_a_knot = arrayfun(F_one_not_a_knot, one_t);
+y_one_not_a_knot = arrayfun(F_one_not_a_knot, one_x);
 
 % Interpolate the raw yearly data with each of the 4 methods
 
 F_raw_vand = vandermonde(raw_data_x, raw_data_y);
 t_raw_vand = arrayfun(F_raw_vand, raw_data_t);
+y_raw_vand = arrayfun(F_raw_vand, raw_data_x);
 
 F_raw_newton = newton(raw_data_x, raw_data_y);
 t_raw_newton = arrayfun(F_raw_newton, raw_data_t);
+y_raw_newton = arrayfun(F_raw_newton, raw_data_x);
 
 F_raw_natural = natural(raw_data_x, raw_data_y);
 t_raw_natural = arrayfun(F_raw_natural, raw_data_t);
+y_raw_natural = arrayfun(F_raw_natural, raw_data_x);
 
 F_raw_not_a_knot = not_a_knot(raw_data_x, raw_data_y);
 t_raw_not_a_knot = arrayfun(F_raw_not_a_knot, raw_data_t);
+y_raw_not_a_knot = arrayfun(F_raw_not_a_knot, raw_data_x);
 
 % Generate plots with (xi, yi), (ti, p(ti)) to show interpolation
 
@@ -62,7 +74,8 @@ figure();
 theme('light');
 
 subplot(2,2,1); % vand
-title("Vandermonde");
+error = norm(t_e_vand - e_t, 2);
+title(sprintf("Vandermonde, 2norm = %.3f", error));
 hold on;
 plot(e_x, e_y, 'b.', MarkerSize=20, DisplayName='Data');
 plot(e_t, t_e_vand, 'r--', DisplayName='Interpolant');
@@ -72,7 +85,8 @@ ylim([min(e_y), max(e_y)]);
 hold off;
 
 subplot(2,2,2); % newton
-title("Newton");
+error = norm(t_e_newton - e_t, 2);
+title(sprintf("Newton, 2norm = %.3f", error));
 hold on;
 plot(e_x, e_y, 'b.', MarkerSize=20, DisplayName='Data');
 plot(e_t, t_e_newton, 'r--', DisplayName='Interpolant');
@@ -82,7 +96,8 @@ ylim([min(e_y), max(e_y)]);
 hold off;
 
 subplot(2,2,3); % natural
-title("Natural Cubic Spline");
+error = norm(t_e_natural - e_t, 2);
+title(sprintf("Natural Cubic Spline, 2norm = %.3f", error));
 hold on;
 plot(e_x, e_y, 'b.', MarkerSize=20, DisplayName='Data');
 plot(e_t, t_e_natural, 'r--', DisplayName='Interpolant');
@@ -92,7 +107,8 @@ ylim([min(e_y), max(e_y)]);
 hold off;
 
 subplot(2,2,4); % not_a_knot
-title("Not-A-Knot Cubic Spline");
+error = norm(t_e_not_a_knot - e_t, 2);
+title(sprintf("Not-A-Knot Cubic Spline, 2norm = %.3f", error));
 hold on;
 plot(e_x, e_y, 'b.', MarkerSize=20, DisplayName='Data');
 plot(e_t, t_e_not_a_knot, 'r--', DisplayName='Interpolant');
@@ -109,7 +125,8 @@ figure();
 theme('light');
 
 subplot(2,2,1); % vand
-title("Vandermonde");
+error = norm(t_one_vand - one_t, 2);
+title(sprintf("Vandermonde, 2norm = %.3f", error));
 hold on;
 plot(one_x, one_y, 'b.', MarkerSize=20, DisplayName='Data');
 plot(one_t, t_one_vand, 'r--', DisplayName='Interpolant');
@@ -119,7 +136,8 @@ ylim([min(one_y), max(one_y)]);
 hold off;
 
 subplot(2,2,2); % newton
-title("Newton");
+error = norm(t_one_newton - one_t, 2);
+title(sprintf("Newton, 2norm = %.3f", error));
 hold on;
 plot(one_x, one_y, 'b.', MarkerSize=20, DisplayName='Data');
 plot(one_t, t_one_newton, 'r--', DisplayName='Interpolant');
@@ -129,7 +147,8 @@ ylim([min(one_y), max(one_y)]);
 hold off;
 
 subplot(2,2,3); % natural
-title("Natural Cubic Spline");
+error = norm(t_one_natural - one_t, 2);
+title(sprintf("Natural Cubic Spline, 2norm = %.3f", error));
 hold on;
 plot(one_x, one_y, 'b.', MarkerSize=20, DisplayName='Data');
 plot(one_t, t_one_natural, 'r--', DisplayName='Interpolant');
@@ -139,7 +158,8 @@ ylim([min(one_y), max(one_y)]);
 hold off;
 
 subplot(2,2,4); % not_a_knot
-title("Not-A-Knot Cubic Spline");
+error = norm(t_one_not_a_knot - one_t, 2);
+title(sprintf("Not-A-Knot Cubic Spline, 2norm = %.3f", error));
 hold on;
 plot(one_x, one_y, 'b.', MarkerSize=20, DisplayName='Data');
 plot(one_t, t_one_not_a_knot, 'r--', DisplayName='Interpolant');
@@ -156,7 +176,8 @@ figure();
 theme('light');
 
 subplot(2,2,1); % vand
-title("Vandermonde");
+error = norm(y_raw_vand - raw_data_y, 2);
+title(sprintf("Vandermonde, 2norm = %.3f", error));
 hold on;
 plot(raw_data_x, raw_data_y, 'b.', MarkerSize=20, DisplayName='Data');
 plot(raw_data_t, t_raw_vand, 'r--', DisplayName='Interpolant');
@@ -166,7 +187,8 @@ ylim([min(raw_data_y), max(raw_data_y)]);
 hold off;
 
 subplot(2,2,2); % newton
-title("Newton");
+error = norm(y_raw_newton - raw_data_y, 2);
+title(sprintf("Newton, 2norm = %.3f", error));
 hold on;
 plot(raw_data_x, raw_data_y, 'b.', MarkerSize=20, DisplayName='Data');
 plot(raw_data_t, t_raw_newton, 'r--', DisplayName='Interpolant');
@@ -176,7 +198,8 @@ ylim([min(raw_data_y), max(raw_data_y)]);
 hold off;
 
 subplot(2,2,3); % natural
-title("Natural Cubic Spline");
+error = norm(y_raw_natural - raw_data_y, 2);
+title(sprintf("Natural Cubic Spline, 2norm = %.3f", error));
 hold on;
 plot(raw_data_x, raw_data_y, 'b.', MarkerSize=20, DisplayName='Data');
 plot(raw_data_t, t_raw_natural, 'r--', DisplayName='Interpolant');
@@ -186,7 +209,8 @@ ylim([min(raw_data_y), max(raw_data_y)]);
 hold off;
 
 subplot(2,2,4); % not_a_knot
-title("Not-A-Knot Cubic Spline");
+error = norm(y_raw_not_a_knot - raw_data_y, 2);
+title(sprintf("Not-A-Knot Cubic Spline, 2norm = %.3f", error));
 hold on;
 plot(raw_data_x, raw_data_y, 'b.', MarkerSize=20, DisplayName='Data');
 plot(raw_data_t, t_raw_not_a_knot, 'r--', DisplayName='Interpolant');
