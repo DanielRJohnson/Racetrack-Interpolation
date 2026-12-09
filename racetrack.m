@@ -40,14 +40,14 @@ function [x,y,xr, yr, xl, yl, xm,ym,bez_x,bez_y] = racetrack(track_file, racelin
     % sample curve
     m = 3*length(x);
 
-    tt = linspace(0,length(x)-1,m);
+    t = linspace(0,length(x)-1,m);
 
     bez_x = zeros(m,1);
     bez_y = zeros(m,1);
 
     for k = 1:m
 
-        p = bez(tt(k));
+        p = bez(t(k));
 
         bez_x(k) = p(1);
         bez_y(k) = p(2);
